@@ -1,0 +1,778 @@
+{
+  "platform": "chromewebstore",
+  "operationCount": 12,
+  "operationIds": [
+    "chromewebstore-categories",
+    "chromewebstore-category",
+    "chromewebstore-charts",
+    "chromewebstore-collection",
+    "chromewebstore-developer",
+    "chromewebstore-item",
+    "chromewebstore-permissions",
+    "chromewebstore-privacy",
+    "chromewebstore-reviews",
+    "chromewebstore-search",
+    "chromewebstore-similar",
+    "chromewebstore-suggest"
+  ],
+  "methods": {
+    "categories": "chromewebstore-categories",
+    "category": "chromewebstore-category",
+    "charts": "chromewebstore-charts",
+    "collection": "chromewebstore-collection",
+    "developer": "chromewebstore-developer",
+    "item": "chromewebstore-item",
+    "permissions": "chromewebstore-permissions",
+    "privacy": "chromewebstore-privacy",
+    "reviews": "chromewebstore-reviews",
+    "search": "chromewebstore-search",
+    "similar": "chromewebstore-similar",
+    "suggest": "chromewebstore-suggest"
+  },
+  "operations": {
+    "chromewebstore-categories": {
+      "id": "chromewebstore-categories",
+      "method": "GET",
+      "path": "/chromewebstore/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-category": {
+      "id": "chromewebstore-category",
+      "method": "GET",
+      "path": "/chromewebstore/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category slug under extensions",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "productivity/tools"
+        },
+        {
+          "description": "Maximum number of items",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-charts": {
+      "id": "chromewebstore-charts",
+      "method": "GET",
+      "path": "/chromewebstore/charts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chart",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "trending",
+            "popular",
+            "notable"
+          ]
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "popular",
+          "description": "Top chart to list",
+          "enum": [
+            "trending",
+            "popular",
+            "notable"
+          ],
+          "in": "query",
+          "name": "chart",
+          "type": "string"
+        },
+        {
+          "description": "Maximum number of items",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-collection": {
+      "id": "chromewebstore-collection",
+      "method": "GET",
+      "path": "/chromewebstore/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "collection",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Curated collection slug",
+          "in": "query",
+          "name": "collection",
+          "required": true,
+          "type": "string",
+          "x-example": "editors_picks_extensions"
+        },
+        {
+          "description": "Maximum number of items",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-developer": {
+      "id": "chromewebstore-developer",
+      "method": "GET",
+      "path": "/chromewebstore/developer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store publisher id (u + 32 hex chars)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "u63f06aecfdc45d32c13ccc24f56c3d2d"
+        },
+        {
+          "description": "Maximum number of items",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-item": {
+      "id": "chromewebstore-item",
+      "method": "GET",
+      "path": "/chromewebstore/item",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store item id (32-character extension/theme id)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-permissions": {
+      "id": "chromewebstore-permissions",
+      "method": "GET",
+      "path": "/chromewebstore/permissions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store item id (32-character extension id)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-privacy": {
+      "id": "chromewebstore-privacy",
+      "method": "GET",
+      "path": "/chromewebstore/privacy",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store item id (32-character extension/theme id)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-reviews": {
+      "id": "chromewebstore-reviews",
+      "method": "GET",
+      "path": "/chromewebstore/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recent",
+            "helpful"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store item id (32-character extension/theme id)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+        },
+        {
+          "description": "Maximum number of reviews",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "default": "recent",
+          "description": "Review sort order",
+          "enum": [
+            "recent",
+            "helpful"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-search": {
+      "id": "chromewebstore-search",
+      "method": "GET",
+      "path": "/chromewebstore/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "vpn"
+        },
+        {
+          "description": "Maximum number of results",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 30
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-similar": {
+      "id": "chromewebstore-similar",
+      "method": "GET",
+      "path": "/chromewebstore/similar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chrome Web Store item id (32-character extension/theme id)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chromewebstore-suggest": {
+      "id": "chromewebstore-suggest",
+      "method": "GET",
+      "path": "/chromewebstore/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search prefix to autocomplete",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "ad blo"
+        },
+        {
+          "description": "Maximum number of suggestions",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 8
+        },
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

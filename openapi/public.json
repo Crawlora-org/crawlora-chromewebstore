@@ -1,0 +1,1666 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Card": {
+      "properties": {
+        "category": {
+          "description": "Store category of the item, for example `productivity/tools`.",
+          "type": "string"
+        },
+        "category_id": {
+          "description": "Numeric id of the store category the item is listed in.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every position of the card's payload array that the members above do not read completely, keyed by array position (for example the category array and any position the store adds).",
+          "type": "object"
+        },
+        "icon": {
+          "description": "URL of the item icon image.",
+          "type": "string"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id. Use it with the item endpoint.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Item name as shown on the store card.",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Publisher name or website domain shown on the card.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Average user rating out of 5.",
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of ratings the item has received.",
+          "type": "integer"
+        },
+        "summary": {
+          "description": "Short summary line shown on the store card.",
+          "type": "string"
+        },
+        "tile_image": {
+          "description": "URL of the item promotional tile image.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Chrome Web Store detail page URL of the item.",
+          "type": "string"
+        },
+        "users": {
+          "description": "Number of users the store reports for the item.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.CategoriesResult": {
+      "properties": {
+        "categories": {
+          "description": "Top-level category groups, each with its subcategory slugs.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.CategoryGroup"
+          },
+          "type": "array"
+        },
+        "charts": {
+          "description": "Chart names accepted by the charts endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "collections": {
+          "description": "Curated collection slugs accepted by the collection endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.CategoryGroup": {
+      "properties": {
+        "group": {
+          "description": "Slug of the top-level category group.",
+          "type": "string"
+        },
+        "subcategories": {
+          "description": "Category slugs under the group, in the form `group/subcategory`. Use them with the category endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Developer": {
+      "properties": {
+        "address": {
+          "description": "Postal address the publisher disclosed as a trader, on one line.",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of items returned in `items`.",
+          "type": "integer"
+        },
+        "duns": {
+          "description": "D-U-N-S number the publisher disclosed as a trader.",
+          "type": "string"
+        },
+        "email": {
+          "description": "Contact email the publisher disclosed as a trader.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Chrome Web Store publisher id, `u` followed by 32 hex characters.",
+          "type": "string"
+        },
+        "is_trader": {
+          "description": "Whether the publisher identifies as a trader under the EU trader disclosure rules.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Items listed under this publisher, each in the same shape as a store card.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Card"
+          },
+          "type": "array"
+        },
+        "legal_name": {
+          "description": "Legal name the publisher disclosed as a trader.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Publisher name shown on the store.",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Phone number the publisher disclosed as a trader.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Chrome Web Store publisher page URL.",
+          "type": "string"
+        },
+        "website": {
+          "description": "Publisher website, taken from the domain shown on the publisher's items.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Item": {
+      "properties": {
+        "category": {
+          "description": "Store category of the item, for example `make_chrome_yours/privacy`.",
+          "type": "string"
+        },
+        "category_id": {
+          "description": "Numeric id of the store category the item is listed in.",
+          "type": "integer"
+        },
+        "description": {
+          "description": "Full item description written by the publisher.",
+          "type": "string"
+        },
+        "developer": {
+          "description": "Developer name shown on the item page.",
+          "type": "string"
+        },
+        "developer_email": {
+          "description": "Contact email the developer lists for the item.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every position of the store's item payload that the members above do not read completely, keyed by array position: `core` holds the card-shaped record (for example the category array and the extension manifest JSON), `ds0` the rest of the item record (screenshot types, the developer record, the update timestamp pair and every position the store adds), and `datasets` every other data block of the page (the related shelf). Positions the members above read completely are not repeated.",
+          "type": "object"
+        },
+        "header_image": {
+          "description": "URL of the large header image of the item.",
+          "type": "string"
+        },
+        "icon": {
+          "description": "URL of the item icon image.",
+          "type": "string"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id.",
+          "type": "string"
+        },
+        "language_codes": {
+          "description": "Codes of the languages the item supports.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "description": "Languages the item supports.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "min_browser_version": {
+          "description": "Minimum Chrome version the item requires.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Item name as shown on the store.",
+          "type": "string"
+        },
+        "privacy_policy": {
+          "description": "URL of the item's privacy policy.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Average user rating out of 5.",
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of ratings the item has received.",
+          "type": "integer"
+        },
+        "screenshots": {
+          "description": "URLs of the item screenshots, in store order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "size": {
+          "description": "Download size of the item as the store shows it, for example `4.39MiB`.",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Short summary line shown under the item name.",
+          "type": "string"
+        },
+        "support_url": {
+          "description": "URL of the developer's support page.",
+          "type": "string"
+        },
+        "tile_image": {
+          "description": "URL of the item promotional tile image.",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Date the item was last updated, in YYYY-MM-DD (UTC).",
+          "type": "string"
+        },
+        "updated_unix": {
+          "description": "Time the item was last updated, in Unix seconds.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "Chrome Web Store detail page URL of the item.",
+          "type": "string"
+        },
+        "users": {
+          "description": "Number of users the store reports for the item.",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Current published version of the item.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.ListResult": {
+      "properties": {
+        "count": {
+          "description": "Number of items returned in `results`.",
+          "type": "integer"
+        },
+        "kind": {
+          "description": "Type of list returned: `category`, `collection` or `chart`.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Items in the list, in store order.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Card"
+          },
+          "type": "array"
+        },
+        "value": {
+          "description": "Category slug, collection slug or chart name that was listed.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Permissions": {
+      "properties": {
+        "host_permissions": {
+          "description": "Site match patterns the item requests access to when installed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id.",
+          "type": "string"
+        },
+        "item_type": {
+          "description": "Kind of item: `extension`, `theme` or `app`, or `unknown` when the manifest is unavailable.",
+          "type": "string"
+        },
+        "manifest_version": {
+          "description": "Manifest version the item declares, `2` or `3`.",
+          "type": "integer"
+        },
+        "min_browser_version": {
+          "description": "Minimum Chrome version the manifest requires.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Item name as shown on the store.",
+          "type": "string"
+        },
+        "optional_host_permissions": {
+          "description": "Site match patterns the item can request access to later.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "optional_permissions": {
+          "description": "Permissions the item can request later, after installation.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "permissions": {
+          "description": "Permissions the item requests when installed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "Chrome Web Store detail page URL of the item.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Privacy": {
+      "properties": {
+        "collects_data": {
+          "description": "Whether the item's privacy statement says it collects user data.",
+          "type": "boolean"
+        },
+        "data_collected": {
+          "description": "Data types the developer declares the item handles, such as `Location` or `Web history`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "declarations": {
+          "description": "Standard data-handling declarations the developer made, for example statements that start with `Not being`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "disclosure": {
+          "description": "Developer's data-use statement as shown on the item page.",
+          "type": "string"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Item name as shown on the store.",
+          "type": "string"
+        },
+        "privacy_policy": {
+          "description": "URL of the item's privacy policy.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Chrome Web Store detail page URL of the item.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Review": {
+      "properties": {
+        "author": {
+          "description": "Display name of the reviewer.",
+          "type": "string"
+        },
+        "avatar": {
+          "description": "URL of the reviewer's profile picture.",
+          "type": "string"
+        },
+        "edited": {
+          "description": "Date the review was last edited, in YYYY-MM-DD (UTC). Omitted when it was not edited.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every position of the review's payload array that the members above do not read completely, keyed by array position (the author record, the timestamp pairs with their nanoseconds, any developer reply and every position the store adds).",
+          "type": "object"
+        },
+        "helpful": {
+          "description": "Number of users who marked the review as helpful.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Unique id of the review on the Chrome Web Store.",
+          "type": "string"
+        },
+        "language": {
+          "description": "Language code of the review text.",
+          "type": "string"
+        },
+        "posted": {
+          "description": "Date the review was posted, in YYYY-MM-DD (UTC).",
+          "type": "string"
+        },
+        "posted_unix": {
+          "description": "Time the review was posted, in Unix seconds.",
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Star rating the reviewer gave, from 1 to 5.",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Review text written by the reviewer.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Item version the reviewer used when writing the review.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.ReviewsResult": {
+      "properties": {
+        "count": {
+          "description": "Number of reviews returned in `reviews`.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every position of the first reviews page's payload that the members above do not read completely, keyed by array position (the pagination record and any position the store adds).",
+          "type": "object"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id the reviews belong to.",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "Reviews of the item, in the requested sort order.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Review"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Total number of reviews the store reports for the item.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.SearchResult": {
+      "properties": {
+        "count": {
+          "description": "Number of items returned in `results`.",
+          "type": "integer"
+        },
+        "query": {
+          "description": "Search keyword that was run.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Items matching the search, in store order.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Card"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.SimilarResult": {
+      "properties": {
+        "count": {
+          "description": "Number of items returned in `results`.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "32-character Chrome Web Store item id the related items were requested for.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Items the store recommends alongside the requested item.",
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Card"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.Suggestion": {
+      "properties": {
+        "term": {
+          "description": "Suggested search term, an item name that matches the typed prefix.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.CategoriesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.developerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.Developer"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.itemResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.Item"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.listResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.ListResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.permissionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.Permissions"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.privacyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.Privacy"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.ReviewsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.SearchResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.similarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chromewebstore.SimilarResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chromewebstore.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/chromewebstore.Suggestion"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/chromewebstore/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the reference taxonomy for the list endpoints: extension category groups and their subcategory slugs, the top-chart identifiers, and known curated collection slugs.",
+        "operationId": "chromewebstore-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chrome Web Store categories and collections",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the item cards listed under an extensions category slug (e.g. `productivity/tools`, `lifestyle/shopping`, `make_chrome_yours/privacy`). Use /chromewebstore/categories for the reference taxonomy. Defaults: `num=50`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-category",
+        "parameters": [
+          {
+            "description": "Category slug under extensions",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "productivity/tools"
+          },
+          {
+            "description": "Maximum number of items",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.listResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List items in a Chrome Web Store category",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/charts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the item cards in a store top chart. `chart` accepts `trending`, `popular`, or `notable`. Defaults: `chart=popular`, `num=50`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-charts",
+        "parameters": [
+          {
+            "default": "popular",
+            "description": "Top chart to list",
+            "enum": [
+              "trending",
+              "popular",
+              "notable"
+            ],
+            "in": "query",
+            "name": "chart",
+            "type": "string"
+          },
+          {
+            "description": "Maximum number of items",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.listResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Chrome Web Store top chart",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/collection": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the item cards in a curated store collection slug (e.g. `editors_picks_extensions`, `dark_mode`, `ai_productivity`). Use /chromewebstore/categories for known collection slugs. Defaults: `num=50`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-collection",
+        "parameters": [
+          {
+            "description": "Curated collection slug",
+            "in": "query",
+            "name": "collection",
+            "required": true,
+            "type": "string",
+            "x-example": "editors_picks_extensions"
+          },
+          {
+            "description": "Maximum number of items",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.listResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List items in a curated Chrome Web Store collection",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/developer": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Chrome Web Store publisher (developer) by publisher id, including the disclosed trader details — legal name, email, phone, address, website, and D-U-N-S number — plus the publisher's listed items (\"More from ...\"). Trader fields are only present for publishers that identify as EU traders. Defaults: `num=50`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-developer",
+        "parameters": [
+          {
+            "description": "Chrome Web Store publisher id (u + 32 hex chars)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "u63f06aecfdc45d32c13ccc24f56c3d2d"
+          },
+          {
+            "description": "Maximum number of items",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.developerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a Chrome Web Store publisher and their items",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/item": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns detail for a Chrome Web Store extension or theme, including name, rating, rating count, user count, version, last-updated date, size, supported languages, developer, category, screenshots, and privacy links. Defaults: `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-item",
+        "parameters": [
+          {
+            "description": "Chrome Web Store item id (32-character extension/theme id)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.itemResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve Chrome Web Store item details",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/permissions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the permissions a Chrome Web Store extension declares in its manifest: `permissions`, `optional_permissions`, `host_permissions`, `optional_host_permissions`, plus `manifest_version` and `min_browser_version`. Useful for security and supply-chain review. Defaults: `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-permissions",
+        "parameters": [
+          {
+            "description": "Chrome Web Store item id (32-character extension id)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.permissionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a Chrome Web Store item's declared permissions",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/privacy": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an extension's privacy disclosures as the store renders them: the developer's data-use statement, whether it collects data, the standard data-handling declarations, and the privacy-policy link. Defaults: `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-privacy",
+        "parameters": [
+          {
+            "description": "Chrome Web Store item id (32-character extension/theme id)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.privacyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a Chrome Web Store item's privacy disclosures",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the reviews the store renders on an item's reviews page, each with author, star rating, text, posted/edited dates and reviewed version. Defaults: `num=20`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-reviews",
+        "parameters": [
+          {
+            "description": "Chrome Web Store item id (32-character extension/theme id)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+          },
+          {
+            "description": "Maximum number of reviews",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "default": "recent",
+            "description": "Review sort order",
+            "enum": [
+              "recent",
+              "helpful"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve Chrome Web Store item reviews",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Chrome Web Store search result cards for a keyword, each with id, name, rating, user count, publisher and detail URL. Defaults: `num=30`, `country=us`, `lang=en`.",
+        "operationId": "chromewebstore-search",
+        "parameters": [
+          {
+            "description": "Search keyword",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "vpn"
+          },
+          {
+            "description": "Maximum number of results",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 30
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Chrome Web Store items",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the related-items shelf shown on a Chrome Web Store item's page. `id` is the required 32-character item id; `country` and `lang` default to `us` and `en`. Each card has name, publisher, category, rating, rating count, users, summary, icon and URL. An unknown or removed id returns 404.",
+        "operationId": "chromewebstore-similar",
+        "parameters": [
+          {
+            "description": "Chrome Web Store item id (32-character extension/theme id)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.similarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve related Chrome Web Store items",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    },
+    "/chromewebstore/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns search-term suggestions for a Chrome Web Store prefix given in `term`, up to `num` (default 8), with `country` and `lang` defaulting to `us` and `en`. Suggestions are the distinct item names of the top store-search results for that prefix, each returned as a `term`.",
+        "operationId": "chromewebstore-suggest",
+        "parameters": [
+          {
+            "description": "Search prefix to autocomplete",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "ad blo"
+          },
+          {
+            "description": "Maximum number of suggestions",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 8
+          },
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chromewebstore.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Suggest Chrome Web Store search terms",
+        "tags": [
+          "chromewebstore"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "chromewebstore"
+    }
+  ]
+}
